@@ -1,0 +1,83 @@
+﻿<Window x:Class="ShoeStoreApp.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование заказа" Height="550" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontFamily="Times New Roman">
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#7FFF00" Padding="15">
+            <TextBlock x:Name="TitleTextBlock" Text="Добавление заказа" FontSize="24" FontWeight="Bold"
+                       Foreground="Black" HorizontalAlignment="Center"/>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="20">
+            <TextBlock Text="ID заказа:" FontWeight="Bold" Margin="0,5,0,2"/>
+            <TextBox x:Name="OrderIDTextBox" Height="30" IsReadOnly="True" Background="#F0F0F0"/>
+
+            <TextBlock Text="Артикул товара:" FontWeight="Bold" Margin="0,10,0,2"/>
+            <ComboBox x:Name="ProductComboBox" Height="30" DisplayMemberPath="DisplayText"/>
+
+            <TextBlock Text="Статус заказа:" FontWeight="Bold" Margin="0,10,0,2"/>
+            <ComboBox x:Name="StatusComboBox" Height="30">
+                <ComboBoxItem Content="Новый"/>
+                <ComboBoxItem Content="В обработке"/>
+                <ComboBoxItem Content="Ожидает отправки"/>
+                <ComboBoxItem Content="Отправлен"/>
+                <ComboBoxItem Content="Доставлен"/>
+                <ComboBoxItem Content="Получен"/>
+                <ComboBoxItem Content="Отменен"/>
+            </ComboBox>
+
+            <TextBlock Text="Пункт выдачи:" FontWeight="Bold" Margin="0,10,0,2"/>
+            <ComboBox x:Name="PickupPointComboBox" Height="30" DisplayMemberPath="FullAddress"/>
+
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дата заказа:" FontWeight="Bold" Margin="0,0,0,2"/>
+                    <DatePicker x:Name="OrderDatePicker" Height="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Дата доставки:" FontWeight="Bold" Margin="0,0,0,2"/>
+                    <DatePicker x:Name="DeliveryDatePicker" Height="30"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Клиент (необязательно):" FontWeight="Bold" Margin="0,10,0,2"/>
+            <ComboBox x:Name="ClientComboBox" Height="30" DisplayMemberPath="FullName"/>
+
+            <TextBlock Text="Код выдачи:" FontWeight="Bold" Margin="0,10,0,2"/>
+            <TextBox x:Name="CodeTextBox" Height="30"/>
+
+            <TextBlock x:Name="ErrorTextBlock" Foreground="Red" Margin="0,10,0,0" 
+                       TextWrapping="Wrap" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="#E0E0E0" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="1" Content="Сохранить" Width="120" Height="35" Margin="0,0,10,0"
+                        Click="SaveButton_Click" Background="#00FA9A" FontWeight="Bold"/>
+                <Button Grid.Column="2" Content="Отмена" Width="120" Height="35"
+                        Click="CancelButton_Click" Background="#FF6B6B" FontWeight="Bold" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
